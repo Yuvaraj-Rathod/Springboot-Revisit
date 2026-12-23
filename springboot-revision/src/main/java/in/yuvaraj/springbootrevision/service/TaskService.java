@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import in.yuvaraj.springbootrevision.entity.Task;
 import in.yuvaraj.springbootrevision.repository.TaskRepository;
+import jakarta.transaction.Transactional;
 
 @Service
 public class TaskService {
@@ -28,15 +29,18 @@ public class TaskService {
         return taskRepository.save(task);
     }
 
-    public Task updateTask(Long id){
+  @Transactional
+public Task updateTask(Long id, Task updatedTask) {
 
-        Task task = taskRepository.findById(id).orElseThrow();
-        task.setTitle("read Spring boot fundamentals");
-        task.setDescription("read Spring boot fundamentals");
-        task.setStatus("READY TO COMPLETE");
-        
-        return task;
-    }
+    Task existingTask = taskRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Task not found"));
+
+    existingTask.setTitle(updatedTask.getTitle());
+    existingTask.setDescription(updatedTask.getDescription());
+    existingTask.setStatus(updatedTask.getStatus());
+
+    return existingTask;
+}
 
     public void deleteTask(Long id){
         Task task = taskRepository.findById(id).orElseThrow();
