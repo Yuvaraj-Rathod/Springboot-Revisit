@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import in.yuvaraj.springbootrevision.entity.Task;
+import in.yuvaraj.springbootrevision.exception.TaskNotFoundException;
 import in.yuvaraj.springbootrevision.repository.TaskRepository;
 import jakarta.transaction.Transactional;
 
@@ -22,7 +23,8 @@ public class TaskService {
     }
 
     public Task getTaskById(Long id){
-        return taskRepository.findById(id).orElseThrow(() -> new RuntimeException("Task not found with id: " + id));
+        return taskRepository.findById(id)
+            .orElseThrow(() -> new TaskNotFoundException("Task not found with id: " + id));
     }
 
     public Task createTask(Task task){
@@ -33,7 +35,7 @@ public class TaskService {
 public Task updateTask(Long id, Task updatedTask) {
 
     Task existingTask = taskRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Task not found"));
+            .orElseThrow(() -> new TaskNotFoundException("Task not found with id: " + id));
 
     existingTask.setTitle(updatedTask.getTitle());
     existingTask.setDescription(updatedTask.getDescription());
@@ -43,8 +45,8 @@ public Task updateTask(Long id, Task updatedTask) {
 }
 
     public void deleteTask(Long id){
-        Task task = taskRepository.findById(id).orElseThrow();
-
+        Task task = taskRepository.findById(id)
+                .orElseThrow(() -> new TaskNotFoundException("Task not found with id : " + id));
         taskRepository.delete(task);
     }
 }
