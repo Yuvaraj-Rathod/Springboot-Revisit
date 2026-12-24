@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import in.yuvaraj.springbootrevision.dto.CreateTaskRequest;
+import in.yuvaraj.springbootrevision.dto.TaskResponse;
 import in.yuvaraj.springbootrevision.entity.Task;
 import in.yuvaraj.springbootrevision.service.TaskService;
 
@@ -38,8 +40,8 @@ public class TaskController {
     }
 
     @PostMapping
-    public ResponseEntity<Task> createTask(@RequestBody Task task){
-       return ResponseEntity.status(HttpStatus.CREATED).body(taskService.createTask(task));
+    public ResponseEntity<TaskResponse> createTask(@RequestBody CreateTaskRequest createTaskRequest){
+       return ResponseEntity.status(HttpStatus.CREATED).body(taskService.createTask(createTaskRequest));
     }
 
     @PutMapping("/{id}")

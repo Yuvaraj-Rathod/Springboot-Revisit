@@ -4,8 +4,11 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import in.yuvaraj.springbootrevision.dto.CreateTaskRequest;
+import in.yuvaraj.springbootrevision.dto.TaskResponse;
 import in.yuvaraj.springbootrevision.entity.Task;
 import in.yuvaraj.springbootrevision.exception.TaskNotFoundException;
+import in.yuvaraj.springbootrevision.mapper.TaskMapper;
 import in.yuvaraj.springbootrevision.repository.TaskRepository;
 import jakarta.transaction.Transactional;
 
@@ -13,9 +16,11 @@ import jakarta.transaction.Transactional;
 public class TaskService {
     
     private final TaskRepository taskRepository;
+    private final TaskMapper taskMapper;
 
-    public TaskService(TaskRepository taskRepository){
+    public TaskService(TaskRepository taskRepository,TaskMapper taskMapper){
         this.taskRepository = taskRepository;
+        this.taskMapper = taskMapper;
     }
 
     public List<Task> getAllTasks(){
@@ -27,8 +32,11 @@ public class TaskService {
             .orElseThrow(() -> new TaskNotFoundException("Task not found with id: " + id));
     }
 
-    public Task createTask(Task task){
-        return taskRepository.save(task);
+    public TaskResponse createTask(CreateTaskRequest createTaskRequest){
+
+        Task task = taskMapper.toEntity(createTaskRequest);
+        TaskResponse response =  taskMapper.toResponse(taskRepository.save(task));
+        return response;
     }
 
   @Transactional
