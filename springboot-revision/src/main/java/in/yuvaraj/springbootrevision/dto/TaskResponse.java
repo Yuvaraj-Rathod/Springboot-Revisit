@@ -7,7 +7,7 @@ public class TaskResponse {
     private String description;
     private String status;
 
-    public TaskResponse() { }  //No-arg constructor 
+    public TaskResponse() { }  //No-arg constructor
 
     public TaskResponse(Long id, String title, String description, String status) {
         this.id = id;

@@ -2,12 +2,12 @@ package in.yuvaraj.springbootrevision.dto;
 
 
 public class CreateTaskRequest {
-       
+
     private String title;
     private String description;
     private String status = "PENDING";     //Default status state
 
-    public CreateTaskRequest() {}  //No-argument constructor 
+    public CreateTaskRequest() {}  //No-argument constructor
 
     // Getters and Setters
     public String getTitle() {

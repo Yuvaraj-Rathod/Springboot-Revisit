@@ -14,9 +14,9 @@ import in.yuvaraj.springbootrevision.entity.Task;
 public class SpringbootRevisionApplication {
 
     public static void main(String[] args) {
-       ApplicationContext context = 
+       ApplicationContext context =
             SpringApplication.run(SpringbootRevisionApplication.class,args);
-       TaskRepository taskRepository = 
+       TaskRepository taskRepository =
             context.getBean(TaskRepository.class);
 
         List<Task> tasks = taskRepository.findAll();

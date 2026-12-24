@@ -22,7 +22,7 @@ import in.yuvaraj.springbootrevision.service.TaskService;
 @RestController
 @RequestMapping("/api/tasks")
 public class TaskController {
-    
+
     private final TaskService taskService;
 
     public TaskController(TaskService taskService){
@@ -49,7 +49,7 @@ public class TaskController {
         Task updatedtask = taskService.updateTask(id, task);
         return ResponseEntity.status(HttpStatus.OK).body(updatedtask);
     }
-    
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteTask(@PathVariable Long id){
         taskService.deleteTask(id);

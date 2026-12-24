@@ -11,14 +11,14 @@ import in.yuvaraj.springbootrevision.dto.ErrorResponse;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
-    
+
     @ExceptionHandler(TaskNotFoundException.class)
     public ResponseEntity<ErrorResponse> taskNotFoundExceptionHandler(TaskNotFoundException ex){
 
         ErrorResponse errorResponse = new ErrorResponse(
                                             LocalDateTime.now(),
                                             HttpStatus.NOT_FOUND.value(),
-                                            HttpStatus.NOT_FOUND.getReasonPhrase(), 
+                                            HttpStatus.NOT_FOUND.getReasonPhrase(),
                                             ex.getMessage()
                                         );
 
