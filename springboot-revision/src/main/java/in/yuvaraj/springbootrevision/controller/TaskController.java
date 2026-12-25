@@ -15,8 +15,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 import in.yuvaraj.springbootrevision.dto.CreateTaskRequest;
 import in.yuvaraj.springbootrevision.dto.TaskResponse;
+import in.yuvaraj.springbootrevision.dto.UpdateTaskRequest;
 import in.yuvaraj.springbootrevision.entity.Task;
 import in.yuvaraj.springbootrevision.service.TaskService;
+import jakarta.validation.Valid;
 
 
 @RestController
@@ -40,14 +42,14 @@ public class TaskController {
     }
 
     @PostMapping
-    public ResponseEntity<TaskResponse> createTask(@RequestBody CreateTaskRequest createTaskRequest){
+    public ResponseEntity<TaskResponse> createTask(@Valid @RequestBody CreateTaskRequest createTaskRequest){
        return ResponseEntity.status(HttpStatus.CREATED).body(taskService.createTask(createTaskRequest));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Task> updateTask(@PathVariable Long id, @RequestBody Task task){
-        Task updatedtask = taskService.updateTask(id, task);
-        return ResponseEntity.status(HttpStatus.OK).body(updatedtask);
+    public ResponseEntity<TaskResponse> updateTask(@PathVariable Long id, @Valid @RequestBody UpdateTaskRequest updateTaskRequest){
+        TaskResponse updatedTaskResponse = taskService.updateTask(id, updateTaskRequest);
+        return ResponseEntity.status(HttpStatus.OK).body(updatedTaskResponse);
     }
 
     @DeleteMapping("/{id}")

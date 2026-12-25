@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import in.yuvaraj.springbootrevision.dto.CreateTaskRequest;
 import in.yuvaraj.springbootrevision.dto.TaskResponse;
+import in.yuvaraj.springbootrevision.dto.UpdateTaskRequest;
 import in.yuvaraj.springbootrevision.entity.Task;
 import in.yuvaraj.springbootrevision.exception.TaskNotFoundException;
 import in.yuvaraj.springbootrevision.mapper.TaskMapper;
@@ -40,16 +41,14 @@ public class TaskService {
     }
 
   @Transactional
-public Task updateTask(Long id, Task updatedTask) {
+public TaskResponse updateTask(Long id, UpdateTaskRequest updatedTaskRequest) {
 
     Task existingTask = taskRepository.findById(id)
             .orElseThrow(() -> new TaskNotFoundException("Task not found with id: " + id));
 
-    existingTask.setTitle(updatedTask.getTitle());
-    existingTask.setDescription(updatedTask.getDescription());
-    existingTask.setStatus(updatedTask.getStatus());
+    taskMapper.toUpdate(updatedTaskRequest,existingTask);
 
-    return existingTask;
+    return taskMapper.toResponse(existingTask);
 }
 
     public void deleteTask(Long id){
