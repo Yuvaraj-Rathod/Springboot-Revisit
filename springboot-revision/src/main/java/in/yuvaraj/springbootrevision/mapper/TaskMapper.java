@@ -5,6 +5,7 @@ import org.springframework.stereotype.Component;
 
 import in.yuvaraj.springbootrevision.dto.CreateTaskRequest;
 import in.yuvaraj.springbootrevision.dto.TaskResponse;
+import in.yuvaraj.springbootrevision.dto.UpdateTaskRequest;
 import in.yuvaraj.springbootrevision.entity.Task;
 
 @Component
@@ -28,4 +29,11 @@ public class TaskMapper {
             task.getStatus()
         );
     }
+
+    public void toUpdate(UpdateTaskRequest request, Task task){
+        task.setTitle(request.getTitle());
+        task.setDescription(request.getDescription());
+        task.setStatus(request.getStatus());
+    }
+
 }
